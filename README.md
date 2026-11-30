@@ -69,7 +69,7 @@ The `uuid` provides the most stable identification since it remains constant eve
 
 #### Versioning
 
-Conventions MAY use a versioning scheme to allow evolution over time. Versioned conventions SHOULD include the version information in the `schema_url` (e.g., `https://raw.githubusercontent.com/zarr-experimental/geo-proj/refs/tags/v1/schema.json"` to facilitate validation of specific versions. Versioned conventions may include the version in the convention's own properties (not in the Zarr Conventions Metadata object) (`e.g., {'proj:version': "1"}`) for convenient version identification without url parsing. If a convention uses versioning, it MUST clearly define the semantic meaning of version numbers in its specification.
+Conventions MAY use a versioning scheme to allow evolution over time. Versioned conventions SHOULD include the version information in the `schema_url` (e.g., `https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json`) to facilitate validation of specific versions. Versioned conventions may include the version in the convention's own properties (not in the Zarr Conventions Metadata object) (`e.g., {'proj:version': "1"}`) for convenient version identification without url parsing. If a convention uses versioning, it MUST clearly define the semantic meaning of version numbers in its specification.
 
 ### Convention Properties
 
@@ -136,17 +136,17 @@ Conventions can extend objects defined by other conventions by adding namespaced
   "attributes": {
     "zarr_conventions": [
       {
-        "schema_url": "https://raw.githubusercontent.com/zarr-conventions/multiscales/refs/tags/v1/schema.json",
-        "spec_url": "https://github.com/zarr-conventions/multiscales/blob/v1/README.md",
+        "schema_url": "https://raw.githubusercontent.com/zarr-conventions/multiscales/refs/tags/v0.1/schema.json",
+        "spec_url": "https://github.com/zarr-conventions/multiscales/blob/v0.1/README.md",
         "uuid": "d35379db-88df-4056-af3a-620245f8e347",
         "name": "multiscales",
         "description": "Multiscale layout of zarr datasets"
       },
       {
-        "schema_url": "https://raw.githubusercontent.com/zarr-experimental/geo-proj/refs/tags/v1/schema.json",
-        "spec_url": "https://github.com/zarr-experimental/geo-proj/blob/v1/README.md",
+        "schema_url": "https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json",
+        "spec_url": "https://github.com/zarr-conventions/proj/blob/v0.1/README.md",
         "uuid": "f17cb550-5864-4468-aeb7-f3180cfb622f",
-        "name": "proj:",
+        "name": "proj",
         "description": "Coordinate reference system information for geospatial data"
       }
     ],
@@ -192,9 +192,9 @@ Recommended Convention (with uuid plus schema_url and spec_url):
         "zarr_conventions": [
             {
                 "uuid": "f17cb550-5864-4468-aeb7-f3180cfb622f",
-                "schema_url": "https://raw.githubusercontent.com/zarr-experimental/geo-proj/refs/tags/v1/schema.json",
-                "spec_url": "https://github.com/zarr-experimental/geo-proj/blob/v1/README.md",
-                "name": "proj:",
+                "schema_url": "https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json",
+                "spec_url": "https://github.com/zarr-conventions/proj/blob/v0.1/README.md",
+                "name": "proj",
                 "description": "Coordinate reference system information for geospatial data"
             }
         ],
@@ -279,10 +279,10 @@ More complete example with projection information:
         "zarr_conventions": [
             {
                 "uuid": "f17cb550-5864-4468-aeb7-f3180cfb622f",
-                "schema_url": "https://raw.githubusercontent.com/zarr-experimental/geo-proj/refs/tags/v1/schema.json",
-                "name": "proj:",
+                "schema_url": "https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json",
+                "name": "proj",
                 "description": "Coordinate reference system information for geospatial data",
-                "spec_url": "https://github.com/zarr-experimental/geo-proj/blob/v1/README.md"
+                "spec_url": "https://github.com/zarr-conventions/proj/blob/v0.1/README.md"
             }
         ],
         "proj:code": "EPSG:4326",
@@ -301,16 +301,16 @@ Example demonstrating composability with multiscales and projection:
         "zarr_conventions": [
             {
                 "uuid": "d35379db-88df-4056-af3a-620245f8e347",
-                "schema_url": "https://raw.githubusercontent.com/zarr-experimental/multiscales/refs/tags/v1/schema.json",
-                "spec_url": "https://github.com/zarr-experimental/multiscales/blob/v1/README.md",
+                "schema_url": "https://raw.githubusercontent.com/zarr-conventions/multiscales/refs/tags/v0.1/schema.json",
+                "spec_url": "https://github.com/zarr-conventions/multiscales/blob/v0.1/README.md",
                 "name": "multiscales",
                 "description": "Multiscale layout of zarr datasets"
             },
             {
                 "uuid": "f17cb550-5864-4468-aeb7-f3180cfb622f",
-                "schema_url": "https://raw.githubusercontent.com/zarr-experimental/geo-proj/refs/tags/v1/schema.json",
-                "spec_url": "https://github.com/zarr-experimental/geo-proj/blob/v1/README.md",
-                "name": "proj:",
+                "schema_url": "https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json",
+                "spec_url": "https://github.com/zarr-conventions/proj/blob/v0.1/README.md",
+                "name": "proj",
                 "description": "Coordinate reference system information for geospatial data"
             }
         ],
