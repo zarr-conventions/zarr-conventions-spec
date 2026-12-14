@@ -50,17 +50,7 @@
           "description": "A concise description of the convention"
         }
       },
-      "anyOf": [
-        {
-          "required": ["schema_url"]
-        },
-        {
-          "required": ["spec_url"]
-        },
-        {
-          "required": ["uuid"]
-        }
-      ],
+      "required": ["uuid", "schema_url"],
       "additionalProperties": false
     }
   }

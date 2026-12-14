@@ -42,16 +42,15 @@ Nodes which conform to this specification MUST contain the following field withi
 
 The `zarr_conventions` attribute MUST be an array of Convention Metadata Objects (CMO). Each object in the array describes one Convention that applies to the node.
 
-Each Convention Metadata Object MUST contain at least one of the following fields:
- - `uuid` - a UUID (Universally Unique Identifier) that permanently identifies the Convention, independent of URL changes.
- - `schema_url` - a URL which resolves to a JSON schema document which describes the Convention's properties.
- - `spec_url` - a URL which resolves to a document describing the Convention in more detail.
+Each Convention Metadata Object MUST contain the following fields:
+ - `uuid` - a UUID (Universally Unique Identifier) that permanently identifies the Convention, independent of URL changes. It is the same for all versions of the Convention.
+ - `schema_url` - a URL which resolves to a JSON schema document which describes the Convention's properties. It identifies the version of the Convention.
 
-At least one of `schema_url`, `spec_url`, or `uuid` MUST be present. If `uuid` is present, it serves as the primary unique identifier for the Convention. If `uuid` is not present and both `schema_url` and `spec_url` are present, the `schema_url` serves as the identifier. If only `spec_url` is present (and no `uuid`), it serves as the identifier. If the Convention uses versioning, the `schema_url` SHOULD include a reference to the specific version (e.g., `v1`) and the `spec_url` MAY include a reference to the specific version. The Convention SHOULD provide a convenient way to find the specification associated with each version.
+The `uuid` is the unique identifier for the Convention. If the Convention uses versioning, the `schema_url` SHOULD include a reference to the specific version (e.g., `v1`) and the `spec_url` MAY include a reference to the specific version. The Convention SHOULD provide a convenient way to find the specification associated with each version.
 
 Additionally, a Convention Metadata Object SHOULD contain the following fields:
-- `name` - a short human-readable name used to represent the Convention in contexts where such a name is desirable (e.g., websites). The name MUST NOT be used by tools to identify the Convention (use the `uuid`, `schema_url`, or `spec_url` instead). Names are not guaranteed to be unique across Conventions. If `name` is not present, tools SHOULD use the identifier (UUID or URL) instead to represent the Convention. If the Convention isolates metadata using [a namespace prefix or a key for nesting](#namespace-prefixes), the name SHOULD match the namespace prefix (e.g., `proj:`) or the key used to nest attributes (e.g., `ome`), depending on which method is used. When using namespace prefixing (in contrast to nesting), it is RECOMMENDED to include the colon in the name (e.g., `proj:` rather than `proj`) to clearly indicate the prefixing approach.
-- `schema_url` and `spec_url` - when using `uuid` as the primary identifier, it is RECOMMENDED to also provide `schema_url` and/or `spec_url` for validation and documentation purposes.
+- `name` - a short human-readable name used to represent the Convention in contexts where such a name is desirable (e.g., websites). The name MUST NOT be used by tools to identify the Convention (use the `uuid` instead). Names are not guaranteed to be unique across Conventions. If `name` is not present, tools SHOULD use the `uuid` instead to represent the Convention. If the Convention isolates metadata using [a namespace prefix or a key for nesting](#namespace-prefixes), the name SHOULD match the namespace prefix (e.g., `proj:`) or the key used to nest attributes (e.g., `ome`), depending on which method is used. When using namespace prefixing (in contrast to nesting), it is RECOMMENDED to include the colon in the name (e.g., `proj:` rather than `proj`) to clearly indicate the prefixing approach.
+- `spec_url` - a URL which resolves to a document describing the Convention in more detail.
 
 The Convention Metadata Object MAY contain the following field:
 - `description` - a concise description of the convention.
@@ -60,12 +59,9 @@ The Convention Metadata Object MUST NOT contain additional fields beyond those s
 
 #### Convention Identity
 
-Conventions are uniquely identified by one of the following, in order of precedence:
-1. `uuid` (if present) - provides a permanent, immutable identifier independent of URL changes
-2. `schema_url` (if present and no `uuid`) - enables validation and serves as identifier
-3. `spec_url` (if no `uuid` or `schema_url`) - provides human-readable documentation and serves as identifier
+A Convention is uniquely identified by its `uuid`. The `uuid` remains constant for all versions of the Convention, and when the hosting location or the URLs of the Convention change.
 
-The `uuid` provides the most stable identification since it remains constant even if the Convention's hosting location or URLs change. When using a `uuid`, it is RECOMMENDED to also provide `schema_url` and/or `spec_url` for validation and documentation.
+Tools MUST identify a Convention by its `uuid`. Tools MUST NOT require a particular value of `name`, `schema_url` or `spec_url` to identify a Convention. Tools use the `schema_url` to find the version of the Convention and to validate its properties.
 
 #### Versioning
 
@@ -205,7 +201,7 @@ Recommended Convention (with uuid plus schema_url and spec_url):
 }
 ```
 
-Minimum conformant hypothetical Convention (with uuid):
+Minimum conformant hypothetical Convention:
 
 ```json
 {
@@ -214,22 +210,7 @@ Minimum conformant hypothetical Convention (with uuid):
     "attributes": {
         "zarr_conventions": [
             {
-                "uuid": "2dc8d146-3932-4e08-8542-06aa0e826508"
-            }
-        ]
-    }
-}
-```
-
-Minimum conformant hypothetical Convention (with schema_url):
-
-```json
-{
-    "zarr_format": 3,
-    "node_type": "group",
-    "attributes": {
-        "zarr_conventions": [
-            {
+                "uuid": "2dc8d146-3932-4e08-8542-06aa0e826508",
                 "schema_url": "https://example.com/my-convention/v1/schema.json"
             }
         ]
@@ -237,23 +218,7 @@ Minimum conformant hypothetical Convention (with schema_url):
 }
 ```
 
-Minimum conformant hypothetical Convention (with spec_url only):
-
-```json
-{
-    "zarr_format": 3,
-    "node_type": "group",
-    "attributes": {
-        "zarr_conventions": [
-            {
-                "spec_url": "https://example.com/my-convention/v1/README.md"
-            }
-        ]
-    }
-}
-```
-
-Minimum conformant Convention (with uuid):
+Minimum conformant Convention:
 
 ```json
 {
@@ -262,7 +227,8 @@ Minimum conformant Convention (with uuid):
     "attributes": {
         "zarr_conventions": [
             {
-                "uuid": "f17cb550-5864-4468-aeb7-f3180cfb622f"
+                "uuid": "f17cb550-5864-4468-aeb7-f3180cfb622f",
+                "schema_url": "https://raw.githubusercontent.com/zarr-conventions/proj/refs/tags/v0.1/schema.json"
             }
         ]
     }
