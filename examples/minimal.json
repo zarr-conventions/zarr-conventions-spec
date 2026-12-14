@@ -4,7 +4,8 @@
   "attributes": {
     "zarr_conventions": [
       {
-        "uuid": "2dc8d146-3932-4e08-8542-06aa0e826508"
+        "uuid": "2dc8d146-3932-4e08-8542-06aa0e826508",
+        "schema_url": "https://example.com/my-convention/v1/schema.json"
       }
     ]
   }

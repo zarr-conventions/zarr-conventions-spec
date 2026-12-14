@@ -65,33 +65,14 @@
 
 ## Convention Identification and Metadata
 
-- Why is one of the `uuid`, `schema_url` or `spec_url` fields required?
-  - A UUID or at least one URL is required to serve as the unique identifier for the Convention. The UUID provides a consistent, unique identifier isolated from potential domain name issues, the schema_url provides validation capabilities, while the spec_url provides human-readable documentation. Having at least one ensures Conventions are both identifiable and discoverable.
+- Why are the `uuid` and the `schema_url` fields required?
+  - The `uuid` is the unique identifier for the Convention. It is isolated from domain name issues, and it is the same for all versions of the Convention. The `schema_url` identifies the version and enables validation. With the two fields, each declaration states which Convention applies and in which version.
 
-- Should I provide _all_of_ `uuid`, `schema_url` and `spec_url`?
-  - It's recommended to provide all three when possible. The `uuid` provides consistency if domains for the spec and schema change, the `schema_url` enables validation and tooling support, while the `spec_url` provides human-readable documentation. If you can only provide one, choose based on your use case: `uuid` for guaranteed consistency, `schema_url` for machine validation, `spec_url` for human consumption.
+- Should I also provide `spec_url`?
+  - Yes, it is recommended. The `spec_url` provides human-readable documentation.
 
-- When should I use `uuid`, `schema_url`, or `spec_url` for identification?
-  - It is RECOMMENDED to use both a UUID and schema_url/spec_url together for maximum robustness:
-    - `uuid` provides a permanent, immutable identifier that never changes, even if hosting locations change
-    - `schema_url` enables validation and provides a way to fetch the schema for automated tooling
-    - `spec_url` provides human-readable documentation
-  - Using all three together combines the stability of UUIDs with the practical benefits of URL-based discovery and validation.
-  - If you only provide URLs (no UUID), your Convention is still valid but may be harder to track if the hosting location changes.
-
-- Does UUID or schema_url take precedence as the primary identifier?
-  - UUID takes precedence over all other identifiers when present. The identifier priority order is:
-    1. `uuid` (if present) - permanent, immutable identifier
-    2. `schema_url` (if present and no uuid) - enables validation
-    3. `spec_url` (if no uuid or schema_url) - provides documentation
-  - UUIDs are immutable identifiers of a Convention and remain constant even if schema_url, spec_url, or name changes.
-
-- If `UUID` is used as the identifier, are `schema_url` and `spec_url` recommended?
-  - Yes, it is RECOMMENDED to provide both `schema_url` and/or `spec_url` alongside the UUID:
-    - `schema_url` enables automated validation and tooling support
-    - `spec_url` provides human-readable documentation for developers
-    - The UUID provides stability while the URLs provide practical functionality
-  - This combination gives you the best of both worlds: permanent identification via UUID and practical utility via URLs.
+- How do tools identify a Convention?
+  - By the `uuid` only. The `uuid` remains constant even if `schema_url`, `spec_url`, or `name` changes, for example with a new version. Tools get the version from the `schema_url`.
 
 - How do I register my UUID?
   - In the future, you may register your UUID with Convention registries by making pull requests to registries of interest (e.g., organization-specific registries or community registries).
