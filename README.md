@@ -95,7 +95,7 @@ For example, the following uses a prefix on individual attributes:
         "uuid": "2dc8d146-3932-4e08-8542-06aa0e826508",
         "schema_url": "https://raw.githubusercontent.com/zarr-experimental/proj-prefix/refs/tags/v1/schema.json",
         "spec_url": "https://github.com/zarr-experimental/proj-prefix/blob/v1/README.md",
-        "name": "proj:",
+        "name": "proj",
         "description": "Coordinate reference system information for geospatial data, using prefix namespacing."
       }
     ],
